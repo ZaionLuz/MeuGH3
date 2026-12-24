@@ -8,7 +8,7 @@ Jogo de ritmo no navegador, em JavaScript puro. **[Jogar](https://zaionluz.githu
 
 | Ação | Teclado | Celular |
 |---|---|---|
-| Botões | A S J K L | Toque nas pistas |
+| Botões | Z X J K L | Toque nas pistas |
 | Nota aberta | Espaço | Botão de baixo |
 | Palhetar e tremer | M | Balance o dedo |
 | Especial | H | Botão Especial |

@@ -5,7 +5,7 @@
  --chao-perto:#5A1C3C;--chao-longe:var(--bg);--serra:#4A1547;--quatro:#1B0925;--quatro-borda:#FF8A5C;--racha:#FF8A5C;
  --sol-1:#FFD98A;--sol-2:#FF8A5C;--sol-3:#FF4D7A;--miolo-1:#FFF0D2;--miolo-2:#FFC163;
  --asfalto-1:#C4400C;--asfalto-2:#4A1633;--asfalto-3:#180720;--linha:rgba(255,240,228,.2);--borda-pista:#FFB067;
- --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--faixa-aberta:#FFF0E4;--especial:#FFC533;--sinal:#200B2B
+ --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--faixa-aberta:#FFF0E4;--especial:#FF2E93;--especial-brilho:#FFB25C;--sinal:#200B2B
 }
 html[data-theme="light"]{
  --ceu:linear-gradient(#FFCB92 12%,#FFC98F 45%,#FFB47C 70%,#FF9A6B 90%,#FFE1C0);
@@ -65,8 +65,14 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .pista .sinal{fill:var(--sinal)}
 .pista .alvo,.pista .alvo-sinal{fill:none;stroke:var(--cor);stroke-width:2;vector-effect:non-scaling-stroke}
 .pista .alvo{fill:#200B2B;stroke-width:6}
-/* especial: todos os botões ficam da cor do sol */
+/* especial: pôr do sol escuro em neon, com todos os botões da mesma cor */
 .com-especial .pista g{--cor:var(--especial)}
+.pista g ellipse,.pista g path,.bordas{transition:fill .45s,stroke .45s}
+.com-especial .bordas{stroke:var(--especial);stroke-width:4}
+/* a penumbra fica entre o cenário e a pista e só muda de opacidade, que não pesa */
+.neon{inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(70% 34% at 50% var(--horizonte),rgba(255,122,47,.6),rgba(255,46,147,.42) 45%,transparent 100%),linear-gradient(rgba(14,0,34,.88),rgba(96,8,92,.55) var(--horizonte),rgba(10,0,26,.86))}
+.com-especial .neon{opacity:1}
+[data-theme="light"] .neon{background:radial-gradient(70% 34% at 50% var(--horizonte),rgba(255,46,147,.4),transparent 100%)}
 .pista .alvo-sinal{fill:var(--cor);stroke:none}
 .em-jogo .enfeite,.em-jogo .batidas{display:none}
 
@@ -225,5 +231,5 @@ html[data-offline] .numeros .quatro{display:none}
 .carga i{background:var(--especial);transform:scaleX(0)}
 .usar-especial{pointer-events:auto;margin-top:6px;min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700;color:#200B2B;background:var(--especial);border:2px solid #200B2B}
 .usar-especial[hidden]{display:none}
-.com-especial #multiplicador{color:var(--especial);text-shadow:0 0 12px rgba(255,197,51,.85)}
-[data-theme="light"].com-especial #multiplicador{color:#8A4B00;text-shadow:none}
+.com-especial #multiplicador{color:var(--especial);text-shadow:0 0 6px var(--especial),0 0 18px var(--especial)}
+[data-theme="light"].com-especial #multiplicador{color:#9D174D;text-shadow:none}

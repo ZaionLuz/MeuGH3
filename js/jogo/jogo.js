@@ -21,7 +21,7 @@ const CHAVE_ATRASO = 'zaion.atraso';
 const CHAVE_ULTIMA = 'zaion.ultima'; // só das músicas do site: das pastas do jogador nada é guardado
 const PASSO_DA_CONTAGEM = 700;
 const COMBO_ESCONDIDO = 40; // com o 4x ao lado, o placar mostra 40 e 4
-const TECLAS = { a: 0, s: 1, j: 2, k: 3, l: 4, ' ': ESPACO };
+const TECLAS = { z: 0, x: 1, j: 2, k: 3, l: 4, ' ': ESPACO };
 
 const $ = (id) => document.getElementById(id);
 const idioma = () => (document.documentElement.lang === 'en' ? 'en' : 'pt');

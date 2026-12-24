@@ -1,5 +1,5 @@
 /* Service worker: o jogo abre e toca sem internet. */
-var CACHE = 'meugh3-v1';
+var CACHE = 'meugh3-v2';
 var CACHE_MUSICA = 'meugh3-musica'; // nome fixo: a troca de versão não apaga a música já baixada
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/base.css', 'css/jogo.css', 'js/pagina.js', 'assets/favicon.svg', 'assets/fonts/geist-latin.woff2', 'assets/fonts/geist-mono-latin.woff2']
   .concat(['acervo', 'cena', 'chart', 'erros', 'faiscas', 'guardadas', 'jogo', 'midi', 'musica', 'partida', 'pasta', 'pista', 'recorde', 'sng', 'som', 'song-ini', 'sorteio', 'tempo'].map(function (n) { return 'js/jogo/' + n + '.js'; }));
