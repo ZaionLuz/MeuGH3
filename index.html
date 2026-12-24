@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#200B2B">
+ <meta name="color-scheme" content="dark light">
+ <meta name="description" content="Jogo de ritmo no navegador, com músicas livres e as suas.">
+ <link rel="manifest" href="manifest.webmanifest">
+ <title>Palheta Solar</title>
+ <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+ <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/geist-latin.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/geist-mono-latin.woff2) format('woff2')}</style>
+ <script>(function(){var h=document.documentElement,t,l,m;try{t=localStorage.getItem('zaion.theme');l=localStorage.getItem('zaion.lang');m=localStorage.getItem('zaion.motion')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';h.dataset.theme=t;h.lang=l==='en'?'en':'pt-BR';h.classList.add('js');if(m==='reduce')h.classList.add('motion-reduced')})();</script>
+ <link rel="stylesheet" href="css/base.css">
+ <link rel="stylesheet" href="css/jogo.css">
+ <script defer src="js/pagina.js"></script>
+</head>
+<body class="perdido">
+ <header class="topo">
+  <a class="wordmark" href="./" data-rotulo="marca" aria-label="Palheta Solar — início"><span aria-hidden="true">Z</span></a>
+  <button class="botao-topo" type="button" id="trocar-idioma" data-js-only aria-label="EN, ver todo o site em inglês">EN</button>
+  <button class="botao-topo" type="button" id="trocar-tema" data-js-only aria-label="Alternar tema claro e escuro"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sol-icone"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></g><path class="lua-icone" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+ </header>
+ <!-- A cena: a pista sai do sol se pondo. Só enfeite, por isso fica fora da leitura de tela. -->
+ <div class="cena" aria-hidden="true">
+  <div class="ceu"></div>
+  <svg class="serra" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMax slice"><path d="M0 120V84C70 78 120 70 190 74S300 96 380 92 500 78 560 88 660 106 740 108H860C940 106 990 92 1060 94S1180 104 1260 92 1420 66 1500 74L1600 82V120Z"/><path d="M212.7 76L213.2 26H214.8L215.3 76ZM225.9 23L218.8 23.2L223 26.4L218 24.9L219.8 28.3L216.6 26.1L217.9 32L214.9 26.8L213.9 33.6L213 26.7L210.5 30.6L211.3 26.1L207.9 28.4L210 24.8L203.7 26.9L209.1 23.1L202.7 22.8L209 21.3L205.5 19.3L209.5 19.5L206.4 16L210.6 18L207.8 11.6L212.2 17.1L212.1 11.3L214 16.8L215.7 13.3L215.9 17.1L219.5 13.1L217.4 18.1L223.6 14.6L218.5 19.6L223.6 19.2L219 21.4ZM241.7 78L242.2 44H243.8L244.3 78ZM252.5 41.6L246.8 41.8L250.2 44.3L246.2 43.1L247.6 45.8L245.1 44.1L246 48.7L243.7 44.6L242.9 50L242.2 44.6L240.3 47.6L240.9 44.1L238.2 45.9L239.8 43.1L234.8 44.7L239.2 41.7L234 41.4L239 40.3L236.2 38.7L239.4 38.9L237 36.1L240.3 37.7L238.1 32.6L241.6 36.9L241.5 32.3L243 36.7L244.3 34L244.5 37L247.4 33.8L245.7 37.7L250.6 35L246.6 38.9L250.6 38.6L247 40.3ZM1350.7 80L1351.2 34H1352.8L1353.3 80ZM1363.4 31.1L1356.6 31.3L1360.7 34.4L1355.8 32.9L1357.6 36.2L1354.5 34.1L1355.7 39.7L1352.9 34.7L1351.9 41.3L1351.1 34.7L1348.7 38.4L1349.4 34.1L1346.1 36.3L1348.1 32.9L1342.1 34.8L1347.3 31.3L1341.1 30.9L1347.2 29.5L1343.8 27.6L1347.7 27.8L1344.7 24.4L1348.8 26.4L1346.1 20.2L1350.3 25.5L1350.2 19.9L1352 25.1L1353.6 21.8L1353.8 25.5L1357.3 21.6L1355.3 26.4L1361.2 23.1L1356.3 27.9L1361.2 27.4L1356.8 29.6ZM1488.7 74L1489.2 40H1490.8L1491.3 74ZM1499.5 37.6L1493.8 37.8L1497.2 40.3L1493.2 39.1L1494.6 41.8L1492.1 40.1L1493 44.7L1490.7 40.6L1489.9 46L1489.2 40.6L1487.3 43.6L1487.9 40.1L1485.2 41.9L1486.8 39.1L1481.8 40.7L1486.2 37.7L1481 37.4L1486 36.3L1483.2 34.7L1486.4 34.9L1484 32.1L1487.3 33.7L1485.1 28.6L1488.6 32.9L1488.5 28.3L1490 32.7L1491.3 30L1491.5 33L1494.4 29.8L1492.7 33.7L1497.6 31L1493.6 34.9L1497.6 34.6L1494 36.3ZM64.7 80L65.2 42H66.8L67.3 80ZM76 39.5L70 39.7L73.5 42.3L69.3 41.1L70.8 43.9L68.2 42.1L69.2 47L66.7 42.6L65.9 48.4L65.2 42.6L63.1 45.8L63.8 42.1L60.9 44L62.6 41L57.4 42.7L62 39.6L56.6 39.3L61.8 38.1L58.9 36.4L62.3 36.6L59.7 33.6L63.2 35.4L60.8 30L64.5 34.6L64.4 29.7L66 34.3L67.4 31.4L67.5 34.6L70.6 31.2L68.9 35.4L74 32.5L69.8 36.7L74 36.3L70.2 38.1Z"/></svg>
+  <svg class="numeros" viewBox="-22 -760 2045 760">
+   <defs>
+    <linearGradient id="sol-anel" x2="0" y2="1"><stop offset=".02"/><stop offset=".5"/><stop offset="1"/></linearGradient>
+    <linearGradient id="sol-miolo" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>
+   </defs>
+   <g class="peca"></g>
+   <g class="peca peca-sol"><g class="sol"><circle class="sol-anel" cx="1000" cy="-200" r="350"/></g></g>
+  </svg>
+  <div class="chao"></div>
+  <svg class="pista" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+   <defs><linearGradient id="asfalto" x2="0" y2="1"><stop offset="0"/><stop offset=".22"/><stop offset="1"/></linearGradient></defs>
+   <path class="asfalto" d="M500 0L1000 1000H0Z"/>
+   <path class="batidas" d="M115.4 769.2H884.6M236.8 526.3H763.2M300 400H700M338.7 322.6H661.3M364.9 270.3H635.1M383.7 232.6H616.3M398 204.1H602M409.1 181.8H590.9M418 163.9H582M425.4 149.3H574.6M431.5 137H568.5M436.7 126.6H563.3M441.2 117.6H558.8M445.1 109.9H554.9M448.5 103.1H551.5M451.5 97.1H548.5M454.1 91.7H545.9M456.5 87H543.5M458.7 82.6H541.3M460.6 78.7H539.4M462.4 75.2H537.6M464 71.9H536M465.5 69H534.5M466.9 66.2H533.1"/>
+   <path class="faixas" d="M500 0L200 1000M500 0L400 1000M500 0L600 1000M500 0L800 1000"/>
+   <path class="bordas" d="M500 0L0 1000M500 0L1000 1000"/>
+   <g class="n1"><ellipse class="alvo" cx="168.9" cy="828" rx="68" ry="66"/><path class="alvo-sinal" d="M137.9 827.7L168.9 798.2L199.9 827.7L168.9 857.2Z"/></g>
+   <g class="n2"><ellipse class="alvo" cx="334.5" cy="828" rx="68" ry="66"/><path class="alvo-sinal" d="M303.5 852.8L334.5 798.2L365.5 852.8Z"/></g>
+   <g class="n3"><ellipse class="alvo" cx="500" cy="828" rx="68" ry="66"/><path class="alvo-sinal" d="M531 827.7L529.5 818.6L525.1 810.4L518.2 803.8L509.6 799.7L500 798.2L490.4 799.7L481.8 803.8L474.9 810.4L470.5 818.6L469 827.7L470.5 836.8L474.9 845L481.8 851.6L490.4 855.7L500 857.2L509.6 855.7L518.2 851.6L525.1 845L529.5 836.8Z"/></g>
+   <g class="n4"><ellipse class="alvo" cx="665.5" cy="828" rx="68" ry="66"/><path class="alvo-sinal" d="M639.1 852.8L639.1 802.6L691.9 802.6L691.9 852.8Z"/></g>
+   <g class="n5"><ellipse class="alvo" cx="831.1" cy="828" rx="68" ry="66"/><path class="alvo-sinal" d="M820.2 798.2L842 798.2L842 817.4L862.1 817.4L862.1 838L842 838L842 857.2L820.2 857.2L820.2 838L800.1 838L800.1 817.4L820.2 817.4Z"/></g>
+   <g class="enfeite">
+   <g class="n3"><ellipse class="lado" cx="500" cy="97" rx="7.1" ry="9.4"/><ellipse cx="500" cy="92.7" rx="7.1" ry="9.4"/><path class="sinal" d="M503.2 92.7L503 91.8L502.6 90.9L501.9 90.3L501 89.8L500 89.7L499 89.8L498.1 90.3L497.4 90.9L497 91.8L496.8 92.7L497 93.6L497.4 94.5L498.1 95.1L499 95.6L500 95.7L501 95.6L501.9 95.1L502.6 94.5L503 93.6Z"/></g>
+   <g class="n2"><ellipse class="lado" cx="475.2" cy="119.9" rx="10.2" ry="11.7"/><ellipse cx="475.2" cy="114.6" rx="10.2" ry="11.7"/><path class="sinal" d="M472.2 117.8L476.1 110.9L480 117.8Z"/></g>
+   <g class="n4"><ellipse class="lado" cx="524.8" cy="119.9" rx="10.2" ry="11.7"/><ellipse cx="524.8" cy="114.6" rx="10.2" ry="11.7"/><path class="sinal" d="M520.6 117.8L520.6 111.4L527.2 111.4L527.2 117.8Z"/></g>
+   <g class="n5"><ellipse class="lado" cx="560.6" cy="149.3" rx="15.5" ry="14.6"/><ellipse cx="560.6" cy="142.8" rx="15.5" ry="14.6"/><path class="sinal" d="M557.8 138.1L561.2 138.1L561.2 141.2L564.4 141.2L564.4 144.4L561.2 144.4L561.2 147.5L557.8 147.5L557.8 144.4L554.6 144.4L554.6 141.2L557.8 141.2Z"/></g>
+   <g class="n3"><ellipse class="lado" cx="500" cy="185.9" rx="13.6" ry="18.2"/><ellipse cx="500" cy="177.8" rx="13.6" ry="18.2"/><path class="sinal" d="M506.1 177.8L505.8 176L504.9 174.4L503.6 173.1L501.9 172.3L500 172L498.1 172.3L496.4 173.1L495.1 174.4L494.2 176L493.9 177.8L494.2 179.6L495.1 181.2L496.4 182.5L498.1 183.3L500 183.6L501.9 183.3L503.6 182.5L504.9 181.2L505.8 179.6Z"/></g>
+   <g class="n1"><ellipse class="lado" cx="407.6" cy="227.8" rx="23.6" ry="22.2"/><ellipse cx="407.6" cy="217.8" rx="23.6" ry="22.2"/><path class="sinal" d="M401.8 217.8L409.3 210.7L416.8 217.8L409.3 224.9Z"/></g>
+   <g class="n2"><ellipse class="lado" cx="441.1" cy="284.7" rx="24.2" ry="27.8"/><ellipse cx="441.1" cy="272.2" rx="24.2" ry="27.8"/><path class="sinal" d="M433.9 279.8L443.3 263.3L452.7 279.8Z"/></g>
+   <g class="n4"><ellipse class="lado" cx="573.8" cy="357.3" rx="30.5" ry="34.8"/><ellipse cx="573.8" cy="341.6" rx="30.5" ry="34.8"/><path class="sinal" d="M561.2 351.1L561.2 332.1L581.2 332.1L581.2 351.1Z"/></g>
+   <g class="n5"><ellipse class="lado" cx="645" cy="357.3" rx="37.1" ry="34.8"/><ellipse cx="645" cy="341.6" rx="37.1" ry="34.8"/><path class="sinal" d="M638.2 330.4L646.4 330.4L646.4 337.7L654 337.7L654 345.5L646.4 345.5L646.4 352.8L638.2 352.8L638.2 345.5L630.6 345.5L630.6 337.7L638.2 337.7Z"/></g>
+   <g class="n3"><ellipse class="lado" cx="500" cy="467.2" rx="34.2" ry="45.6"/><ellipse cx="500" cy="446.7" rx="34.2" ry="45.6"/><path class="sinal" d="M515.4 446.7L514.6 442.2L512.4 438.1L509 434.9L504.7 432.8L500 432.1L495.3 432.8L491 434.9L487.6 438.1L485.4 442.2L484.6 446.7L485.4 451.2L487.6 455.3L491 458.5L495.3 460.6L500 461.3L504.7 460.6L509 458.5L512.4 455.3L514.6 451.2Z"/></g>
+   <g class="n1"><ellipse class="lado" cx="268.9" cy="569.5" rx="59.1" ry="55.6"/><ellipse cx="268.9" cy="544.5" rx="59.1" ry="55.6"/><path class="sinal" d="M254.4 544.4L273.1 526.6L291.8 544.4L273.1 562.2Z"/></g>
+   </g>
+  </svg>
+  <canvas class="pista" id="pista-do-jogo"></canvas>
+ </div>
+ <main class="texto">
+  <div class="convite" id="convite">
+   <h1 data-texto="titulo">Palheta Solar</h1>
+   <p data-texto="convite">Cinco botões, um pôr do sol e as suas músicas.</p>
+   <div class="acoes">
+    <button class="button button-primary" type="button" id="jogar-agora" data-js-only data-texto="jogarAgora">Jogar agora</button>
+   </div>
+   <button class="como-link" type="button" id="usar-musica" data-js-only data-texto="usarMusica">Use sua música</button>
+   <div id="guardadas" hidden>
+    <button class="como-link" type="button" id="minhas-musicas" data-texto="minhasMusicas">Minhas músicas</button>
+    <button class="como-link" type="button" id="esquecer-musicas" data-texto="esquecerMusicas">Esquecer músicas</button>
+   </div>
+   <p class="dica" id="guardando" role="status" hidden></p>
+   <p class="dica" id="sem-espaco" data-texto="semEspaco" role="status" hidden>Não deu para guardar as músicas: o aparelho está sem espaço para o navegador.</p>
+   <p class="dica" data-js-only data-texto="dicaPasta">Pasta com .chart, .mid ou .sng. Nada sai do seu aparelho.</p>
+   <div id="como-jogar" data-js-only>
+    <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L; barra, Espaço. M palheta e treme as notas longas. H solta o especial.</p>
+    <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas; barra, o botão de baixo. Balance o dedo nas notas longas. O botão Especial aparece quando enche.</p>
+   </div>
+  </div>
+  <!-- O jogo: js/jogo/jogo.js preenche e mostra estas partes, e só é baixado quando alguém vai jogar. -->
+  <p class="aviso" id="aviso" role="alert"></p>
+  <section class="painel" id="painel" aria-labelledby="musica-titulo" hidden>
+   <div class="musica"><h2 id="musica-titulo"></h2><p id="musica-credito"></p><a class="licenca" id="musica-licenca" target="_blank" rel="noopener" hidden></a></div>
+   <div class="campo" id="campo-musica" hidden><label for="qual-musica" data-texto="musica">Música</label> <select id="qual-musica"></select></div>
+   <div class="resultado" id="resultado" hidden>
+    <h3 id="resultado-titulo" tabindex="-1"></h3>
+    <p class="resultado-pontos"><b id="total"></b> <span data-texto="pontos">pontos</span>, <span id="precisao"></span> <span data-texto="precisao">de precisão</span></p>
+    <dl>
+     <div><dt data-texto="maiorCombo">Maior combo</dt><dd id="maior-combo"></dd></div>
+     <div><dt data-texto="recorde">Recorde</dt><dd id="recorde"></dd></div>
+     <div><dt data-texto="perfeito">Perfeito</dt><dd id="conta-perfeito"></dd></div>
+     <div><dt data-texto="bom">Bom</dt><dd id="conta-bom"></dd></div>
+     <div><dt data-texto="errou">Errou</dt><dd id="conta-errou"></dd></div>
+    </dl>
+   </div>
+   <fieldset class="dificuldades" id="dificuldades"><legend data-texto="dificuldade">Dificuldade</legend><div id="opcoes"></div></fieldset>
+   <div class="acoes"><button class="button button-primary" type="button" id="jogar">Jogar</button><button class="button button-secondary" type="button" id="outra">Outra música</button></div>
+   <button class="como-link" type="button" id="trocar-fonte"></button>
+   <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L; barra, Espaço. M palheta e treme as notas longas. H solta o especial.</p>
+   <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas; barra, o botão de baixo. Balance o dedo nas notas longas. O botão Especial aparece quando enche.</p>
+   <div class="campo" id="campo-atraso"><label for="atraso" data-texto="atraso">Atraso do som, em ms</label> <input type="number" id="atraso" min="-300" max="500" step="10" value="0" inputmode="numeric" aria-describedby="dica-atraso"></div>
+   <p class="dica" id="dica-atraso" data-texto="dicaAtraso">Com fone Bluetooth, aumente até as notas baterem com a música.</p>
+  </section>
+  <div class="comandos" id="comandos" tabindex="-1" hidden>
+   <button type="button" id="pausar" data-texto="pausar">Pausar</button>
+   <button type="button" id="mudo" aria-pressed="false" data-texto="mudo">Sem som</button>
+   <button type="button" id="sair" data-texto="sair">Sair</button>
+  </div>
+  <div class="toques" id="toques" aria-hidden="true" hidden><span class="barra" id="barra" data-texto="barra">Barra</span></div>
+  <div class="placar" id="placar" hidden>
+   <div><p><b id="pontos">0</b> <span data-texto="pontos">pontos</span></p><div class="energia" aria-hidden="true"><i id="energia"></i></div><div class="energia carga" aria-hidden="true"><i id="carga"></i></div></div>
+   <div><p><b id="multiplicador">1x</b></p><p><span id="combo">0</span> <span data-texto="combo">combo</span></p><button type="button" class="usar-especial" id="usar-especial" data-texto="especial" hidden>Especial</button></div>
+  </div>
+  <p class="julgamento" id="julgamento" aria-hidden="true" hidden></p>
+  <p class="achado" id="achado" role="status"></p>
+  <p class="contagem" id="contagem" aria-live="assertive" hidden></p>
+  <input type="file" id="pasta" multiple webkitdirectory hidden>
+ </main>
+</body>
+</html>
